@@ -57,8 +57,22 @@ async function createCheckout(request, env) {
 
   const result = await stripeResponse.json();
   if (!stripeResponse.ok) {
-    console.error("Stripe Checkout failed:", result?.error?.type || "unknown");
-    return Response.json({ error: "Stripe could not create the checkout session. Check the API key permissions and payment-method settings." }, { status: 502 });
+    const stripeError = result && result.error ? result.error : {};
+    const diagnostic = {
+      type: stripeError.type || "unknown",
+      code: stripeError.code || null,
+      param: stripeError.param || null,
+      message: stripeError.message || "Stripe rejected the Checkout Session request.",
+      request_id: stripeResponse.headers.get("request-id") || null
+    };
+    console.error("Stripe Checkout rejected request", JSON.stringify(diagnostic));
+    return Response.json({
+      error: "Stripe Checkout rejected the request.",
+      stripe_error: diagnostic
+    }, {
+      status: 502,
+      headers: { "Cache-Control": "no-store" }
+    });
   }
 
   return Response.json({ url: result.url }, { headers: { "Cache-Control": "no-store" } });
