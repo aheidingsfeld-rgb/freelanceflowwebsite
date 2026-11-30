@@ -26,6 +26,7 @@ async function createCheckout(request, env) {
 
   const form = new URLSearchParams();
   form.set("mode", "payment");
+  form.set("managed_payments[enabled]", "false");
   form.set("success_url", "https://freelanceflow.eu/?betaling=gelukt&session_id={CHECKOUT_SESSION_ID}#payment-options");
   form.set("cancel_url", "https://freelanceflow.eu/?betaling=geannuleerd#payment-options");
   form.set("locale", "auto");
