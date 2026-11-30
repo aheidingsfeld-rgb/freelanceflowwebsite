@@ -30,8 +30,8 @@ async function createCheckout(request, env) {
   form.set("cancel_url", "https://freelanceflow.eu/?betaling=geannuleerd#payment-options");
   form.set("locale", "auto");
   form.set("billing_address_collection", "required");
-  form.append("payment_method_types[0]", "card");
-  form.append("payment_method_types[1]", "bancontact");
+  form.append("allowed_payment_method_types[0]", "card");
+  form.append("allowed_payment_method_types[1]", "bancontact");
   form.set("line_items[0][quantity]", "1");
   form.set("line_items[0][price_data][currency]", "eur");
   form.set("line_items[0][price_data][unit_amount]", String(selected.amount));
