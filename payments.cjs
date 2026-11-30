@@ -88,11 +88,16 @@ const paymentScript = `
   button.textContent=language()==="fr"?"Ouverture…":language()==="en"?"Opening…":"Even geduld…";
   try{
    const response=await fetch("/api/create-checkout-session",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({package:button.dataset.package})});
-   const data=await response.json();
-   if(!response.ok||!data.url) throw new Error(data.error||"Checkout unavailable");
+   const raw=await response.text();
+   let data={}; try{data=JSON.parse(raw)}catch{}
+   if(!response.ok||!data.url){
+    const detail=data.error||("HTTP "+response.status+" - "+raw.slice(0,180).replace(/<[^>]*>/g," "));
+    throw new Error(detail);
+   }
    window.location.assign(data.url);
   }catch(e){
-   error.textContent=(copy[language()]||copy.nl).error;
+   console.error("FreelanceFlow checkout error:",e);
+   error.textContent=(copy[language()]||copy.nl).error+" ("+(e.message||"unknown error")+")";
    error.hidden=false;
    document.querySelectorAll(".ff-pay-button").forEach(b=>b.disabled=false);
    button.textContent=original;
