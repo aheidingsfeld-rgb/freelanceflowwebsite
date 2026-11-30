@@ -91,7 +91,14 @@ const paymentScript = `
    const raw=await response.text();
    let data={}; try{data=JSON.parse(raw)}catch{}
    if(!response.ok||!data.url){
-    const detail=data.error||("HTTP "+response.status+" - "+raw.slice(0,180).replace(/<[^>]*>/g," "));
+    const stripe=data.stripe_error;
+    const stripeDetail=stripe ? [
+      stripe.message,
+      stripe.code ? "code: "+stripe.code : null,
+      stripe.param ? "parameter: "+stripe.param : null,
+      stripe.request_id ? "request: "+stripe.request_id : null
+    ].filter(Boolean).join(" | ") : null;
+    const detail=stripeDetail || data.error || ("HTTP "+response.status+" - "+raw.slice(0,180).replace(/<[^>]*>/g," "));
     throw new Error(detail);
    }
    window.location.assign(data.url);
