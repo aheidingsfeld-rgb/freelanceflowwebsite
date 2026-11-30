@@ -49,8 +49,8 @@ export async function onRequestPost({ request, env }) {
   form.set("billing_address_collection", "required");
   form.set("tax_id_collection[enabled]", "true");
   form.set("submit_type", "pay");
-  form.append("payment_method_types[0]", "card");
-  form.append("payment_method_types[1]", "bancontact");
+  form.append("allowed_payment_method_types[0]", "card");
+  form.append("allowed_payment_method_types[1]", "bancontact");
   form.set("line_items[0][quantity]", "1");
   form.set("line_items[0][price_data][currency]", "eur");
   form.set("line_items[0][price_data][unit_amount]", String(selected.amount));
