@@ -1,6 +1,6 @@
 'use strict';
 // Set to the tested Payhip product URL. Null disables selling and leaves the page a private preview.
-const PAYHIP_PRODUCT_URL = null;
+const PAYHIP_PRODUCT_URL = 'https://payhip.com/b/LFgEn';
 const quoteCalculator = (hours, rate, bufferPercent, costs, feePercent) => {
   const values = [hours, rate, bufferPercent, costs, feePercent];
   if (values.some(n => !Number.isFinite(n) || n < 0) || feePercent >= 100) return null;
