@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Project Profit Kit | FreelanceFlow</title>
+<meta name="description" content="Set a minimum freelance quote, then track what you actually earn per hour. A practical Excel workbook from FreelanceFlow.">
+<link rel="stylesheet" href="./kit.css">
+<script src="./kit.js" defer></script>
+</head>
+<body>
+<header class="wrap top"><a class="brand" href="https://freelanceflow.eu/" aria-label="FreelanceFlow home"><span aria-hidden="true">F</span> FreelanceFlow</a><a href="#demo" class="secondary">Try the calculator ↓</a></header>
+<main id="main">
+<section class="wrap hero" aria-labelledby="headline"><div>
+<p class="eyebrow"><span aria-hidden="true"></span> FREELANCEFLOW / EXCEL TOOL</p>
+<h1 id="headline">Know what a project is worth <em>before</em> you quote.</h1>
+<p class="intro">Price in the hours you usually forget. Then log the real hours and costs to see what the project actually paid.</p>
+<div class="purchase"><b>€9</b><span>One-time purchase<br><small>English-language Excel workbook</small></span></div>
+<a id="buy" class="primary" hidden>Buy the workbook for €9</a>
+<p id="store-status" class="notice">Preview only. Checkout is not open yet.</p>
+</div><div class="visual" aria-label="Example showing the difference between a quote and its effective hourly rate">
+<div class="tile-meta"><span>QUOTE CALCULATOR</span><span>01 / 02</span></div>
+<div class="mock"><span>Minimum quote</span><strong>€1,083</strong><small>24 buffered hours · €90 direct costs · 3% fee</small></div>
+<div class="metrics"><div><span>YOUR QUOTE</span><b>€1,100</b></div><div><span>EFFECTIVE HOURLY RATE</span><b>€40.71</b></div></div>
+<p class="visual-note">Illustrative numbers from the workbook.</p>
+</div></section>
+<section class="detail"><div class="wrap"><p class="eyebrow">WHAT YOU GET</p><h2>One workbook, two useful sheets</h2><div class="cards">
+<article><span>01</span><h3>Quote Calculator</h3><p>Enter your estimated hours, target hourly rate, time buffer, direct costs and payment fee. Compare your planned quote with your minimum.</p></article>
+<article><span>02</span><h3>Project Log</h3><p>Record planned and actual hours, invoices, costs and fees for up to 100 projects. See the amount left and your effective hourly rate.</p></article>
+</div></div></section>
+<section id="demo" class="wrap demo"><div><p class="eyebrow">TRY BEFORE YOU BUY</p><h2>How much should you quote?</h2><p>The demo uses the workbook’s sample inputs. Change any number to see what happens. Nothing you enter is saved.</p><div class="result"><p>MINIMUM QUOTE <small>EXCL. VAT</small></p><output id="result" aria-live="polite">€1,083</output><span id="hours-output">24 estimated hours with buffer</span></div></div>
+<form id="calc"><label>Estimated hours<input id="hours" type="number" min="0" max="100000" step="0.5" value="20" required></label>
+<label>Target hourly rate (€)<input id="rate" type="number" min="0" max="100000" step="1" value="40" required></label>
+<label>Time buffer (%)<input id="buffer" type="number" min="0" max="1000" step="1" value="20" required></label>
+<label>Direct project costs (€)<input id="costs" type="number" min="0" max="10000000" step=".01" value="90" required></label>
+<label>Payment fee (%)<input id="fee" type="number" min="0" max="99.99" step=".01" value="3" required></label><button class="secondary" type="reset">Reset example</button></form></section>
+<section class="wrap faq"><h2>Good to know</h2><details><summary>What format is it?</summary><p>An English-language .xlsx workbook. Use Microsoft Excel. Other spreadsheet apps haven’t been tested.</p></details><details><summary>Does this calculate taxes?</summary><p>No. The workbook calculates project amounts before VAT and income taxes. It isn't an invoicing or accounting app.</p></details><details><summary>Is this a subscription?</summary><p>No. The workbook is a one-time digital purchase.</p></details></section>
+</main><footer class="wrap bottom"><a href="https://freelanceflow.eu/">FreelanceFlow</a><a href="mailto:info@freelanceflow.eu">Questions?</a></footer>
+</body></html>
