@@ -10,6 +10,12 @@ Object.assign(t.fr,{heroEyebrow:"Création de sites web qui attirent des clients
 Object.assign(t.en,{heroEyebrow:"Web design that brings in customers · Belgium",heroTitle:"We build websites that help<br><em>your business win new clients.</em>",heroText:"Looking to have a website built in Belgium? FreelanceFlow creates fast, professional websites for dental practices, plumbers, electricians and independent businesses, helping them showcase services, build trust and generate enquiries.",heroCta:"Request a free website concept ↗",heroWork:"Explore our work",proof2:"Designed for your industry",proof3:"Mobile-friendly design",workTitle:"See what we can<br>build for your business.",workIntro:"Explore six detailed concepts for different industries. Each design shows how a professional website can present your services and business more effectively.",freeTypeLabel:"What type of website do you need?",freeType1:"Business website",freeType2:"Website with appointments or bookings",freeType3:"Online shop",freeType4:"I am not sure yet",formSuccess:"Thank you! Your request has been sent. We will get back to you as soon as possible."});
 const visualCopy = {"nl":{"visualNav":"DIENSTEN　 OVER ONS　 CONTACT","visualKicker":"JOUW PARTNER IN DE REGIO","visualHeadline":"Een sterke eerste indruk.","visualDescription":"Een website die vertrouwen opbouwt en klanten activeert.","visualAction":"Plan een gesprek ↗","visualFeature1":"HELDER VERHAAL","visualFeature2":"OP MAAT GEMAAKT","visualFeature3":"MEER AANVRAGEN","visualPhoneHeadline":"Goed werk begint met vertrouwen.","visualPhoneButton":"CONTACT","visualCaption":"ÉÉN ONTWERP, ELK SCHERM"},"fr":{"visualNav":"SERVICES　 À PROPOS　 CONTACT","visualKicker":"VOTRE PARTENAIRE LOCAL","visualHeadline":"Une première impression réussie.","visualDescription":"Un site qui inspire confiance et attire de nouveaux clients.","visualAction":"Planifier un échange ↗","visualFeature1":"MESSAGE CLAIR","visualFeature2":"SUR MESURE","visualFeature3":"PLUS DE DEMANDES","visualPhoneHeadline":"Le travail bien fait inspire confiance.","visualPhoneButton":"CONTACT","visualCaption":"UN DESIGN, TOUS LES ÉCRANS"},"en":{"visualNav":"SERVICES　 ABOUT　 CONTACT","visualKicker":"YOUR LOCAL PARTNER","visualHeadline":"A strong first impression.","visualDescription":"A website that builds trust and turns visitors into customers.","visualAction":"Book a call ↗","visualFeature1":"CLEAR MESSAGE","visualFeature2":"MADE FOR YOU","visualFeature3":"MORE ENQUIRIES","visualPhoneHeadline":"Great work starts with trust.","visualPhoneButton":"CONTACT","visualCaption":"ONE DESIGN, EVERY SCREEN"}};
 for (const lang of Object.keys(visualCopy)) Object.assign(t[lang], visualCopy[lang]);
+const contactNotes = {
+  nl: "Je aanvraag wordt rechtstreeks verstuurd. Je hoeft geen e-mailapp te openen.",
+  fr: "Votre demande est envoyée directement, sans ouvrir votre messagerie.",
+  en: "Your request is sent directly. No email app needed.",
+};
+for (const lang of Object.keys(contactNotes)) t[lang].formNote = contactNotes[lang];
 h=h.slice(0,a)+"const translations="+JSON.stringify(t)+h.slice(b+1);
 h=h.replace('<div class="hero-actions"><a class="btn" href="#contact"','<div class="hero-actions"><a class="btn" href="#gratis-concept"');
 const visual='<div class="hero-visual" aria-label="Websitevoorbeeld op laptop en smartphone"><div class="visual-laptop"><div class="visual-screen"><div class="visual-browser"><i></i><i></i><i></i><b>jouwbedrijf.be</b></div><div class="visual-site"><div class="visual-site-nav"><strong>STUDIO<span>.</span></strong><small data-i="visualNav">DIENSTEN　 OVER ONS　 CONTACT</small></div><div class="visual-site-body"><small data-i="visualKicker">JOUW PARTNER IN DE REGIO</small><b data-i="visualHeadline">Een sterke eerste indruk.</b><p data-i="visualDescription">Een website die vertrouwen opbouwt en klanten activeert.</p><em data-i="visualAction">Plan een gesprek ↗</em></div><div class="visual-site-footer"><span data-i="visualFeature1">HELDER VERHAAL</span>　 ·　 <span data-i="visualFeature2">OP MAAT GEMAAKT</span>　 ·　 <span data-i="visualFeature3">MEER AANVRAGEN</span></div></div></div><div class="visual-laptop-base"></div></div><div class="visual-phone"><strong>STUDIO<span>.</span></strong><div></div><b data-i="visualPhoneHeadline">Goed werk begint met vertrouwen.</b><i></i><i></i><em data-i="visualPhoneButton">CONTACT</em></div><small class="visual-caption">● <span data-i="visualCaption">ÉÉN ONTWERP, ELK SCHERM</span></small></div>';
@@ -165,6 +171,23 @@ const web3formsIntegration = `<script id="freelanceflow-web3forms">
     fr: "Merci ! Votre demande a bien été envoyée. Nous vous contacterons dès que possible.",
     en: "Thank you! Your request has been sent. We will get back to you soon."
   };
+  const quoteSending = {nl:"Verzenden...",fr:"Envoi en cours...",en:"Sending..."};
+  const quoteFailure = {
+    nl:"Verzenden is niet gelukt. Je gegevens zijn bewaard in het formulier. Probeer opnieuw of mail info@freelanceflow.eu.",
+    fr:"L’envoi a échoué. Vos données sont toujours dans le formulaire. Réessayez ou écrivez à info@freelanceflow.eu.",
+    en:"Your request could not be sent. Your details are still in the form. Try again or email info@freelanceflow.eu.",
+  };
+  function showQuoteNotice(form, message, failed){
+    let notice=form.querySelector("[data-quote-notice]");
+    if(!notice){
+      notice=document.createElement("p");
+      notice.setAttribute("data-quote-notice","");
+      form.appendChild(notice);
+    }
+    notice.setAttribute("role",failed?"alert":"status");
+    notice.style.cssText="margin:12px 0;color:"+(failed?"#ffd1c9":"#cdebb0");
+    notice.textContent=message;
+  }
   function prepareForms(){
     document.querySelectorAll("form").forEach(function(form){
       form.action = "https://api.web3forms.com/submit";
@@ -178,17 +201,31 @@ const web3formsIntegration = `<script id="freelanceflow-web3forms">
         event.preventDefault();
         event.stopImmediatePropagation();
         const submit = form.querySelector('button[type="submit"],input[type="submit"],button:not([type])');
+        const isQuote = form.id === "contactForm";
+        const lang = (document.documentElement.lang || "nl").slice(0,2);
+        if (isQuote) {
+          if (form.dataset.quoteSubmitting) return;
+          form.dataset.quoteSubmitting = "1";
+          const previous = form.querySelector("[data-quote-notice]");
+          if(previous) previous.remove();
+        }
         const oldText = submit ? (submit.tagName === "INPUT" ? submit.value : submit.textContent) : "";
-        if(submit){ submit.disabled=true; if(submit.tagName==="INPUT") submit.value="Verzenden..."; else submit.textContent="Verzenden..."; }
+        const sending = isQuote ? (quoteSending[lang] || quoteSending.nl) : "Verzenden...";
+        if(submit){ submit.disabled=true; if(submit.tagName==="INPUT") submit.value=sending; else submit.textContent=sending; }
         try{
           const data = new FormData(form);
           data.set("access_key", ACCESS_KEY);
           data.set("subject", "Nieuwe aanvraag via FreelanceFlow");
           data.set("from_name", "FreelanceFlow website");
           data.delete("_next"); data.delete("_template"); data.delete("_captcha");
-          const response = await fetch("https://api.web3forms.com/submit", {method:"POST", body:data});
+          const response = await fetch("https://api.web3forms.com/submit", {method:"POST", headers:{Accept:"application/json"}, body:data});
           const result = await response.json();
           if(!response.ok || !result.success) throw new Error(result.message || "Web3Forms submission failed");
+          if(isQuote){
+            form.reset();
+            showQuoteNotice(form, messages[lang] || messages.nl, false);
+            return;
+          }
           let notice = document.getElementById("web3formsSuccess");
           if(!notice){
             notice=document.createElement("p"); notice.id="web3formsSuccess";
@@ -196,17 +233,21 @@ const web3formsIntegration = `<script id="freelanceflow-web3forms">
             notice.style.cssText="margin:16px 0;padding:16px;border:1px solid #789d4d;border-radius:10px;color:#e8f0e3;background:#1b281d";
             form.parentNode.insertBefore(notice,form);
           }
-          const lang=(document.documentElement.lang||"nl").slice(0,2);
           notice.textContent=messages[lang]||messages.nl;
           notice.scrollIntoView({behavior:"smooth",block:"center"});
           form.reset();
           const restored=form.querySelector('input[name="access_key"]'); if(restored) restored.value=ACCESS_KEY;
         }catch(error){
           console.error("FreelanceFlow form error:",error);
+          if(isQuote){
+            showQuoteNotice(form, quoteFailure[lang] || quoteFailure.nl, true);
+            return;
+          }
           let notice=document.getElementById("web3formsError");
           if(!notice){notice=document.createElement("p");notice.id="web3formsError";notice.setAttribute("role","alert");form.parentNode.insertBefore(notice,form);}
           notice.textContent="Verzenden is niet gelukt. Probeer opnieuw of neem rechtstreeks contact op.";
         }finally{
+          if(isQuote) delete form.dataset.quoteSubmitting;
           if(submit){submit.disabled=false;if(submit.tagName==="INPUT")submit.value=oldText;else submit.textContent=oldText;}
         }
       }, true);
@@ -216,6 +257,16 @@ const web3formsIntegration = `<script id="freelanceflow-web3forms">
   new MutationObserver(prepareForms).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>`;
+// Give the quote form a direct, usable HTML POST even when JavaScript is unavailable.
+const contactFormPattern = /<form\b[^>]*\bid="contactForm"[^>]*>[\s\S]*?<\/form>/;
+if (!contactFormPattern.test(h)) throw new Error("Quote form not found");
+h = h.replace(contactFormPattern, form => form
+  .replace(/\baction="[^"]*"/, 'action="https://api.web3forms.com/submit"')
+  .replace(/<input\b[^>]*\bname="_(?:subject|captcha|template|honey)"[^>]*>/g, "")
+  .replace('name="_replyto"', 'name="email"')
+  .replace(/(<small\b[^>]*data-i="formNote"[^>]*>)[^<]*(<\/small>)/, "$1" + contactNotes.nl + "$2")
+  .replace(/<\/form>$/, '<input type="hidden" name="access_key" value="fb7fd23f-be30-46a5-81c7-f39c04368766"><input type="hidden" name="subject" value="Nieuwe aanvraag via FreelanceFlow"><input type="checkbox" name="botcheck" hidden tabindex="-1" aria-hidden="true"></form>')
+);
 if (!h.includes('id="freelanceflow-web3forms"')) h = h.replace("</body>", web3formsIntegration + "</body>");
 
 const languageBridge = "<script id=\"freelanceflow-language-bridge\">\n(function(){\n const supported=[\"nl\",\"fr\",\"en\"], slugs=[\"dakwerker\",\"elektricien\",\"loodgieter\",\"schilder\",\"tandarts\",\"tuinman\"];\n function readLanguage(){\n  const q=new URLSearchParams(location.search).get(\"lang\");\n  if(supported.includes(q))return q;\n  try{const saved=localStorage.getItem(\"ff-lang\");if(supported.includes(saved))return saved}catch(e){}\n  const current=(document.documentElement.lang||\"\").slice(0,2).toLowerCase();\n  return supported.includes(current)?current:\"nl\";\n }\n function localizePortfolioLinks(lang){\n  document.querySelectorAll(\"a[href]\").forEach(function(link){\n   try{\n    const u=new URL(link.href,location.href);\n    if(u.origin!==location.origin)return;\n    const match=u.pathname.match(/^\\/(dakwerker|elektricien|loodgieter|schilder|tandarts|tuinman)\\/?$/);\n    if(!match)return;\n    const slug=match[1];\n    u.pathname=lang===\"nl\"?\"/\"+slug+\"/\":\"/\"+lang+\"/\"+slug+\"/\";\n    u.search=\"\";\n    link.href=u.pathname+u.hash;\n   }catch(e){}\n  });\n }\n function saveLanguage(lang){\n  if(!supported.includes(lang))return;\n  document.documentElement.lang=lang;\n  try{localStorage.setItem(\"ff-lang\",lang)}catch(e){}\n  localizePortfolioLinks(lang);\n }\n document.addEventListener(\"click\",function(event){\n  const control=event.target.closest(\"[data-lang],[data-language]\");\n  if(!control)return;\n  const lang=(control.getAttribute(\"data-lang\")||control.getAttribute(\"data-language\")||\"\").slice(0,2).toLowerCase();\n  if(supported.includes(lang))setTimeout(function(){saveLanguage(lang)},0);\n },true);\n new MutationObserver(function(){const lang=readLanguage();if(document.documentElement.lang!==lang){saveLanguage(lang)}else{localizePortfolioLinks(lang)}}).observe(document.documentElement,{attributes:true,attributeFilter:[\"lang\"]});\n document.addEventListener(\"DOMContentLoaded\",function(){saveLanguage(readLanguage())});\n window.addEventListener(\"pageshow\",function(){saveLanguage(readLanguage())});\n saveLanguage(readLanguage());\n})();\n</script>";
