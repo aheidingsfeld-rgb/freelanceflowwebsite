@@ -26,3 +26,12 @@ for(const [i,p] of ctx.projects.entries()){
  }
 }
 console.log('PASS: 18 localized demo pages, 24 preview renders, scripts, fragments and three forms.');
+
+assert.deepEqual([...html.matchAll(/<section\b[^>]*>/g)].map(m=>m[0].match(/id="([^"]+)"/)?.[1]||'hero'),['hero','process','werk','diensten','prijzen','faq','aanvraag']);
+assert.equal((html.match(/role="tab"/g)||[]).length,3);
+assert.equal((html.match(/role="tabpanel"/g)||[]).length,3);
+assert.deepEqual([...html.matchAll(/data-package="([^"]+)"/g)].map(m=>m[1]),['basic','professional','premium']);
+assert.ok(html.indexOf('data-package="premium"')<html.indexOf('<footer'));
+assert.ok(html.includes('KBO 1041.158.012'));
+assert.ok(fs.readFileSync('dist/over-ons/index.html','utf8').includes('color:#233215!important'));
+console.log('PASS: navigation, pricing, section order, tabs, KBO and About contrast rule.');
