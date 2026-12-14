@@ -35,11 +35,62 @@ function mock(i,primary=false){
  const p=projects[i],d=p.data.nl;
  return '<a class="sample" data-project="'+i+'" href="'+d.url+'"><div class="shell"><div class="chrome"><span>● ● ●</span><small>'+el('span','preview')+'</small><b>↗</b></div><div class="screen"><div class="sheet"><div class="mast"><b data-brand>'+d.brand+'</b>'+el('span','demoNav')+'</div><div class="scene"><img src="'+p.img+'" alt="" referrerpolicy="no-referrer" decoding="async" '+(primary?'fetchpriority="high"':'loading="lazy"')+'><div><strong data-title>'+d.title+'</strong>'+el('small','more')+'</div></div><div class="minifoot"><b data-label>'+d.label+'</b><span>01 ── 03</span></div></div></div></div><div class="legend"><span data-label>'+d.label+'</span><small>'+el('span','demo')+' ↗</small></div></a>';
 }
+const rows={
+ heroCta:['Vraag je gratis ontwerp aan ↗','Get your free design ↗','Demander une maquette gratuite ↗'],
+ heroWork:['Bekijk voorbeelden ↓','View examples ↓','Voir les exemples ↓'],
+ demo:['Bekijk concept','View concept','Voir le concept'],
+ workTitle:['Zes sectoren, zes stijlen.','Six industries, six styles.','Six métiers, six univers.'],
+ note:['* Fictieve conceptontwerpen ter inspiratie.','* Fictional concepts for inspiration.','* Concepts fictifs présentés à titre d’inspiration.'],
+ pricesTitle:['Kies je websitepakket.','Choose your website package.','Choisissez votre formule.'],
+ pricesIntro:['Al gekozen? Betaal je pakket eenmalig via Stripe. Je kunt ook eerst een gratis ontwerp aanvragen.','Ready to order? Pay once via Stripe. You can also request a free design first.','Déjà décidé ? Payez en une fois via Stripe. Vous pouvez aussi demander une maquette gratuite avant de choisir.'],
+ buy:['Betaal via Stripe ↗','Pay with Stripe ↗','Payer via Stripe ↗'],
+ included:['Inbegrepen','Included','Inclus'],
+ standard:['Ontwerp, mobiele versie en basis-SEO','Design, mobile layout and basic SEO','Design, version mobile et SEO de base'],
+ extra:['Optioneel · aparte offerte','Optional · quoted separately','En option · devis séparé'],
+ extras:['Domein, hosting, teksten, fotografie en betaalde tools','Domain, hosting, copy, photography and paid tools','Domaine, hébergement, rédaction, photos et outils payants'],
+ chatBar:['Extra optie · chatbot vanaf €19','Optional chatbot from €19','Chatbot en option dès 19 €'],
+ hubTitle:['Hoe kunnen we je helpen?','How can we help?','Comment vous aider ?'],
+ design:['Gratis ontwerp','Free design','Maquette gratuite'],
+ call:['Kennismaking plannen','Book a call','Planifier un appel'],
+ ask:['Vraag stellen','Ask a question','Poser une question'],
+ designHelp:['Ontvang een eerste ontwerpidee voor je zaak. Je beslist daarna of je verder wilt.','Get a first design concept for your business. Decide afterwards if you want to proceed.','Découvrez une première maquette pour votre activité. Vous décidez ensuite si vous souhaitez continuer.'],
+ askHelp:['Stel je vraag of vraag een offerte op maat aan.','Ask a question or request a custom quote.','Posez une question ou demandez un devis personnalisé.'],
+ faq1a:['Nee. Een eerste ontwerp of kennismaking is gratis. Betaal via Stripe als je een pakket wilt bestellen. Voor maatwerk krijg je eerst een offerte.','No. Your first concept or call is free. Pay via Stripe when ordering a package. For custom work, you receive a quote first.','Non. La première maquette ou la prise de contact est gratuite. Payez via Stripe pour commander une formule. Pour un projet sur mesure, vous recevez un devis préalable.'],
+ privacyLabel:['Gegevens en contact','Data and contact','Données et contact'],
+ privacyText:['We gebruiken je gegevens om je aanvraag te behandelen. De formulieren gebruiken Web3Forms, met FormSubmit als alternatief voor ontwerp en afspraak. Stripe verwerkt betalingen. Vragen over je gegevens?','We use your details to respond to your request. Forms use Web3Forms, with FormSubmit as a fallback for designs and bookings. Stripe handles payments. Questions about your data?','Vos données servent à traiter votre demande. Les formulaires utilisent Web3Forms et, en secours pour les maquettes et rendez-vous, FormSubmit. Stripe traite les paiements. Une question sur vos données ?'],
+};
+['nl','en','fr'].forEach((lang,i)=>{for(const [k,v] of Object.entries(rows))i18n[lang][k]=v[i]});
+const nav='<nav class="navlinks" id="ff-links">'+['#werk','#prijzen','/over-ons/'].map((url,i)=>'<a href="'+url+'" data-i="'+['navWork','navPrices','navAbout'][i]+'">'+['Portfolio','Prijzen','Over ons'][i]+'</a>').join('')+'<a class="btn" href="#gratis-concept" data-i="heroCta">'+rows.heroCta[0]+'</a></nav>';
+h=h.replace(/<nav class="navlinks"[\s\S]*?<\/nav>/,nav);
 const action='<a class="btn primary" href="#gratis-concept" data-i="heroCta">'+i18n.nl.heroCta+'</a>';
-const intro='<section class="wrap studio"><div class="aura"></div><div class="pitch"><div class="eyebrow">'+el('span','heroEyebrow')+'</div>'+el('h1','heroTitle')+el('p','heroText')+'<div class="actions">'+action+'<a href="#werk" data-i="heroWork">'+i18n.nl.heroWork+'</a></div></div><div class="stage"><div class="device">'+mock(5,true)+'</div><div class="controls"><button type="button" data-label-key="prev">←</button><span aria-live="polite">06 / 06</span><button type="button" data-label-key="next">→</button></div></div></section><div class="wrap figures">'+[6,3,3].map((n,i)=>'<div><b data-count="'+n+'">'+n+'</b>'+el('span','stats'+(i+1))+'</div>').join('')+'</div>';
-const gallery=work.slice(0,work.indexOf('<div class="portfolio-grid">'))+'<div class="gallery">'+projects.map((p,i)=>mock(i)).join('')+'</div></div></section>';
+const visual=mock(5,true).split('<div class="legend">')[0].replace(/<a class="sample"[^>]*>/,'<div class="sample" data-project="5">').replace('<b>↗</b>','<b>⌁</b>').replace(el('small','more'),'');
+const intro='<section class="wrap studio"><div class="aura"></div><div class="pitch"><div class="eyebrow">'+el('span','heroEyebrow')+'</div>'+el('h1','heroTitle')+el('p','heroText')+'<div class="actions">'+action+'<a href="#werk" data-i="heroWork">'+i18n.nl.heroWork+'</a></div></div><div class="stage" aria-hidden="true"><div class="device">'+visual+'<div class="phone"><b data-brand></b><img alt="" referrerpolicy="no-referrer" src="'+projects[5].img+'"><strong data-title></strong></div></div></div></div></section>';
+function thumb(p,i){
+ const d=p.data.nl;
+ return '<a class="sample" data-project="'+i+'" href="'+d.url+'"><div class="shell"><div class="chrome" aria-hidden="true">● ● ●</div><div class="scene"><img src="'+p.img+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><div><b data-brand>'+d.brand+'</b><strong data-title>'+d.title+'</strong></div></div></div><div class="legend"><span data-label>'+d.label+'</span><small>'+el('span','demo')+' ↗</small></div></a>';
+}
+const gallery='<section class="section" id="werk"><div class="wrap"><div class="eyebrow">'+el('span','workEyebrow')+'</div>'+el('h2','workTitle')+'<div class="gallery">'+projects.map(thumb).join('')+'</div>'+el('p','note')+'</div></section>';
+const steps=processBlock.replace('style="background:#101415"','id="process"').replace(/<h2 style="[^"]+"/,'<h2');
+const icons=['M3 4h18v16H3z M3 9h18 M8 9v11','M7 2h10v20H7z M11 19h2','M4 20V4 M4 20h17 M7 15l5-5 3 3 6-7 M16 6h5v5'];
+let icon=0;
+const benefits=services.replace(/<div class="number">.*?<\/div>/g,()=>'<svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none"><path d="'+icons[icon++]+'"/></svg>').replace(/<p class="section-intro".*?<\/p>/,'');
+const tierButtons=pay.match(/<button type="button" class="btn ff-pay-button".*?<\/button>/g);
+let tier=0;
+const cards=prices.split('<div class="detail-grid">')[0].replace(/<a class="btn[^>]*>.*?<\/a>/g,()=>tierButtons[tier++].replace(/data-pay-i18n="[^"]+">.*?<\/button>/,'data-i="buy">'+rows.buy[0]+'</button>')).replace(/ <small data-i="from">.*?<\/small>/g,'');
+const matrix='<dl class="compare"><div><dt>'+el('span','included')+'</dt><dd>'+el('span','standard')+'</dd></div><div><dt>'+el('span','extra')+'</dt><dd>'+el('span','extras')+'</dd></div></dl>';
+const addons='<details id="chatbot-services" class="addon"><summary>'+el('span','chatBar')+'</summary>'+chat.slice(chat.indexOf('<div class="chatbot-grid">'),chat.indexOf('<a class="btn chatbot-cta"'))+'</details>';
+const offers=cards.replace('<div class="grid">','<div class="grid" id="payment-options">')+'<p class="ff-payment-error" id="ff-payment-error" role="alert" hidden></p>'+matrix+addons+'</div></section>';
+const tabs=[['gratis-concept','design','designHelp',free],['afspraak','call','bookIntro',book],['contact','ask','askHelp',contact]];
+const hub='<section class="section" id="aanvraag"><div class="wrap hub"><div class="hub-intro">'+el('h2','hubTitle')+'<a href="mailto:info@freelanceflow.eu">info@freelanceflow.eu ↗</a></div><div class="hub-body"><div role="tablist" aria-labelledby="hub-heading">'+tabs.map(([id,key],i)=>'<button type="button" role="tab" id="tab-'+id+'" aria-controls="'+id+'" aria-selected="'+(!i)+'" tabindex="'+(i?-1:0)+'" data-i="'+key+'">'+rows[key][0]+'</button>').join('')+'</div>'+tabs.map(([id,key,help,source],i)=>{
+ const form=source.match(/<form\b[\s\S]*?<\/form>/)[0].replace(/<h3 data-i="freeFormTitle">.*?<\/p>/,'');
+ return '<div role="tabpanel" tabindex="0" id="'+id+'" aria-labelledby="tab-'+id+'"'+(i?' hidden':'')+'><p data-i="'+help+'">'+(rows[help]?.[0]||'Kies je voorkeursmoment. We bevestigen je afspraak persoonlijk.')+'</p>'+form+'</div>';
+}).join('')+'</div></div></section>';
+const footerInfo='<a class="kbo" href="https://kbopub.economie.fgov.be/kbopub/zoeknummerform.html?nummer=1041158012">KBO 1041.158.012 ↗</a><details id="privacy"><summary>'+el('span','privacyLabel')+'</summary>'+el('p','privacyText')+' <a href="mailto:info@freelanceflow.eu">info@freelanceflow.eu</a></details>';
+h=h.replace('</footer>',footerInfo+'</footer>').replaceAll('document.getElementById("web3formsSuccess")','form.parentNode.querySelector("[role=status]")').replaceAll('notice.id="web3formsSuccess"','notice.id="success-"+form.parentNode.id').replaceAll('document.getElementById("web3formsError")','form.parentNode.querySelector("[role=alert]")').replaceAll('notice.id="web3formsError"','notice.id="error-"+form.parentNode.id');
+const about='dist/over-ons/index.html';
+fs.writeFileSync(about,read(about).replace('</head>','<style>body main .cta{background:#c7f36b}body main .cta h2{color:#10170b}body main .cta p[data-i="aboutCtaText"]{color:#233215!important;opacity:1;font-size:1.04rem;line-height:1.6;font-weight:500}body main .cta a.btn{color:white;background:#10170b}</style></head>'));
 const chatStyle=h.match(/<style id="chatbot-services-style">[\s\S]*?<\/style>/)[0];
-h=h.replace(pay,'').replace(/<main[^>]*>[\s\S]*?<\/main>/,()=>'<main id="ff-main">'+intro+gallery+prices+processBlock.replace('style="background:#101415"','id="process"')+services+chat+faq+cta.replace('href="#contact"','href="#gratis-concept"')+free+book+pay+contact+'</main>');
+h=h.replace(pay,'').replace(/<main[^>]*>[\s\S]*?<\/main>/,()=>'<main id="ff-main">'+intro+steps+gallery+benefits+offers+faq+hub.replace('<h2 ', '<h2 id="hub-heading" ')+'</main>');
 h=h.replace('</head>',chatStyle+'</head>');
 h=h.replace(/<script id="(?:ff-globe-js|freelanceflow-motion-script|freelanceflow-language-bridge)">[\s\S]*?<\/script>/g,'')
  .replace(/<script>\s*\(\(\)=>\{if\(window.matchMedia[\s\S]*?<\/script>/,'')
